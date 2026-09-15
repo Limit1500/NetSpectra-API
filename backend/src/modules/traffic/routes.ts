@@ -5,8 +5,8 @@ import trafficSchema from "./validation";
 
 async function trafficDataRoutes(fastify: FastifyInstance) {
   fastify.post("/", {
-    schema: trafficSchema,
     preHandler: trafficAuth,
+    schema: trafficSchema,
     handler: TrafficController.postTrafficData,
   });
 }

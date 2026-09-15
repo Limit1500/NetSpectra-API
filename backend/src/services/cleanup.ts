@@ -1,7 +1,7 @@
 import DatabaseTokenService from "../database/token/service";
 
 class CleanupService {
-  static start() {
+  static start(): void {
     setInterval(async () => {
       try {
         const deleted = await DatabaseTokenService.deleteExpiredTokens();

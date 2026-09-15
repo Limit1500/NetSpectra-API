@@ -19,7 +19,6 @@ class UsersService {
   }
 
   static async createTokenAndSendEmail(
-    username: string,
     id: number,
     purpose: DatabaseTokenPurpose
   ) {
@@ -28,7 +27,12 @@ class UsersService {
 
     await DatabaseTokenService.postToken(id, hashedToken, purpose);
 
-    const user = await DatabaseUserService.getOtherUserByEmail(username);
+    const user = await DatabaseUserService.getUserById(id);
+
+    if (!user) {
+      throw new AppError(404, "User not found");
+    }
+
     const email = user!.email;
 
     const confirmationUrl = `${

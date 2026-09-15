@@ -13,10 +13,10 @@ class UserController {
   }
 
   static async requestUserDataUpdate(req: FastifyRequest, reply: FastifyReply) {
-    const { username, id } = req.user as { username: string; id: number };
+    const { id } = req.user as { username: string; id: number };
     const purpose = req.method as DatabaseTokenPurpose;
 
-    await UsersService.createTokenAndSendEmail(username, id, purpose);
+    await UsersService.createTokenAndSendEmail(id, purpose);
 
     return reply
       .status(200)

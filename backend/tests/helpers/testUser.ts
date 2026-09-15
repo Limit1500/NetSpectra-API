@@ -1,5 +1,11 @@
 import argon2 from "argon2";
-import prisma from "../../../src/database/database";
+import prisma from "../../src/database/database";
+
+export const testUser = {
+  username: "username",
+  password: "hashedPassword",
+  email: "example@gmail.com",
+};
 
 export async function createTestUser() {
   const hashedPassword = await argon2.hash("password");
