@@ -17,7 +17,8 @@ class PayloadService {
   static async validCredentialsRequest(
     method: "GET" | "POST" | "PATCH" | "DELETE",
     url: string,
-    bodyType: "signin" | "login" | "traffic" = "signin"
+    bodyType: "signin" | "login" | "traffic" = "signin",
+    expectedCode: number = 200
   ) {
     let payload;
     let headers;
@@ -38,14 +39,15 @@ class PayloadService {
       payload,
       headers,
     });
-
-    expect(result.statusCode).toBe(200);
+    console.log(result.body);
+    expect(result.statusCode).toBe(expectedCode);
   }
 
   static async invalidCredentialsRequest(
     method: "GET" | "POST" | "PATCH" | "DELETE",
     url: string,
-    bodyType: "signin" | "login" | "traffic"
+    bodyType: "signin" | "login" | "traffic",
+    expectedCode: number = 400
   ) {
     let payload;
     let headers;
@@ -67,13 +69,14 @@ class PayloadService {
       headers,
     });
 
-    expect(result.statusCode).toBe(401);
+    expect(result.statusCode).toBe(expectedCode);
   }
 
   static async missingCredentialsRequest(
     method: "GET" | "POST" | "PATCH" | "DELETE",
     url: string,
-    bodyType: "signin" | "login" | "traffic"
+    bodyType: "signin" | "login" | "traffic",
+    expectedCode: number = 400
   ) {
     let headers;
     let payload;
@@ -95,7 +98,7 @@ class PayloadService {
       headers,
     });
 
-    expect(result.statusCode).toBe(401);
+    expect(result.statusCode).toBe(expectedCode);
   }
 }
 

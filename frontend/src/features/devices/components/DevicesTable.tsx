@@ -1,5 +1,5 @@
-import Device from "../device";
 import { DeviceTableProps } from "../types";
+import Device from "./Device";
 
 export function DevicesTable({ devices }: DeviceTableProps) {
   const colHeaderStyle =

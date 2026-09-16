@@ -1,44 +1,28 @@
 "use client";
 
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 import { useDevices } from "../../features/devices/useDevices";
 import { Navigation } from "../../features/devices/components/Navigation";
 import { DevicesTable } from "@/src/features/devices/components/DevicesTable";
 import { SearchContainer } from "@/src/features/devices/components/SearchContainer";
-import { AppContext } from "@/src/context/AppContext";
 import Loading from "../../components/Loading";
 
 export default function Devices() {
   const {
-    loadDevices,
     devices,
-    apply,
     sortBy,
     inputValue,
     isBuffering,
     toggleApply,
     handleSortChange,
     handleInputChange,
-    handleApplyKey,
   } = useDevices();
 
-  const { username, setUsername } = useContext(AppContext);
+  if (isBuffering) {
+    return <Loading />;
+  }
 
-  useEffect(() => {
-    loadDevices();
-  }, [apply]);
-
-  useEffect(() => {
-    document.addEventListener("keydown", handleApplyKey);
-
-    return () => {
-      document.removeEventListener("keydown", handleApplyKey);
-    };
-  });
-
-  return isBuffering ? (
-    <Loading />
-  ) : (
+  return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <Navigation />
 

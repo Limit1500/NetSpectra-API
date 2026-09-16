@@ -6,7 +6,8 @@ import { validSigninPayload } from "../payloads";
 class TokenService {
   static async validTokenRequest(
     method: "GET" | "POST" | "PATCH" | "DELETE",
-    url: string
+    url: string,
+    expectedCode: number = 200
   ) {
     const response = await app.inject({
       method: method,
@@ -15,12 +16,13 @@ class TokenService {
       payload: validSigninPayload,
     });
 
-    expect(response.statusCode).toBe(200);
+    expect(response.statusCode).toBe(expectedCode);
   }
 
   static async invalidTokenRequest(
     method: "GET" | "POST" | "PATCH" | "DELETE",
-    url: string
+    url: string,
+    expectedCode: number = 400
   ) {
     const response = await app.inject({
       method: method,
@@ -29,12 +31,13 @@ class TokenService {
       payload: validSigninPayload,
     });
 
-    expect(response.statusCode).toBe(401);
+    expect(response.statusCode).toBe(expectedCode);
   }
 
   static async missingTokenRequest(
     method: "GET" | "POST" | "PATCH" | "DELETE",
-    url: string
+    url: string,
+    expectedCode: number = 400
   ) {
     const response = await app.inject({
       method: method,
@@ -42,7 +45,7 @@ class TokenService {
       payload: validSigninPayload,
     });
 
-    expect(response.statusCode).toBe(401);
+    expect(response.statusCode).toBe(expectedCode);
   }
 }
 

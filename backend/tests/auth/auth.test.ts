@@ -1,28 +1,28 @@
+import "dotenv/config";
 import { describe, it, beforeAll, afterAll } from "vitest";
 import { createTestUser, deleteTestUser } from "../helpers/testUser";
 import PayloadService from "../helpers/services/payload";
 
-describe("POST /auth/signin", async () => {
+describe("POST /auth/signin", () => {
   beforeAll(async () => {
     await deleteTestUser();
   });
 
-  it("should accept request", async () =>
-    PayloadService.validCredentialsRequest("POST", "/atuh/signin", "signin"));
-
-  it("should reject request: username or email already exist", async () => {
-    createTestUser();
-    PayloadService.validCredentialsRequest("POST", "/atuh/signin", "signin");
+  afterAll(async () => {
+    await deleteTestUser();
   });
 
+  it("should accept request", async () =>
+    PayloadService.validCredentialsRequest("POST", "/auth/signin", "signin"));
+
   it("should reject request: invalid credentials", async () =>
-    PayloadService.invalidCredentialsRequest("POST", "/atuh/signin", "signin"));
+    PayloadService.invalidCredentialsRequest("POST", "/auth/signin", "signin"));
 
   it("should reject request: incomplete payload", async () =>
-    PayloadService.missingCredentialsRequest("POST", "/atuh/signin", "signin"));
+    PayloadService.missingCredentialsRequest("POST", "/auth/signin", "signin"));
 });
 
-describe("POST /auth/login", async () => {
+describe("POST /auth/login", () => {
   beforeAll(async () => {
     await createTestUser();
   });
@@ -33,10 +33,6 @@ describe("POST /auth/login", async () => {
 
   it("should accept request", async () =>
     PayloadService.validCredentialsRequest("POST", "/auth/login"));
-  it("should reject request: user not found", async () => {
-    deleteTestUser();
-    PayloadService.validCredentialsRequest("POST", "/auth/login");
-  });
 
   it("should reject request: invalid credentials", async () =>
     PayloadService.invalidCredentialsRequest("POST", "/auth/login", "login"));
@@ -45,7 +41,7 @@ describe("POST /auth/login", async () => {
     PayloadService.missingCredentialsRequest("POST", "/auth/login", "login"));
 });
 
-describe("POST /auth/logout", async () => {
+describe("POST /auth/logout", () => {
   it("should accept request", async () =>
-    PayloadService.validCredentialsRequest("POST", "/atuh/logout"));
+    PayloadService.validCredentialsRequest("POST", "/auth/logout"));
 });

@@ -1,8 +1,7 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { fetchDevices } from "./api";
-import sortDevices from "./sortDevices";
+import sortDevices from "./utils/sortDevices";
 import { DeviceProps, SortMethods } from "./types";
-import { AppContext } from "@/src/context/AppContext";
 import { useRouter } from "next/navigation";
 
 export function useDevices() {
@@ -11,7 +10,6 @@ export function useDevices() {
   const [inputValue, setInputValue] = useState<string>("highest");
   const [apply, setApply] = useState(false);
   const [isBuffering, setIsBuffering] = useState<boolean>(true);
-  const { username, setUsername } = useContext(AppContext);
 
   const router = useRouter();
 
@@ -44,7 +42,7 @@ export function useDevices() {
   }
 
   function handleInputChange(
-    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) {
     setInputValue(event.target.value);
   }
@@ -54,6 +52,18 @@ export function useDevices() {
       toggleApply();
     }
   }
+
+  useEffect(() => {
+    loadDevices();
+  }, [apply]);
+
+  useEffect(() => {
+    document.addEventListener("keydown", handleApplyKey);
+
+    return () => {
+      document.removeEventListener("keydown", handleApplyKey);
+    };
+  });
 
   return {
     handleApplyKey,
@@ -66,6 +76,5 @@ export function useDevices() {
     sortBy,
     apply,
     inputValue,
-    username,
   };
 }

@@ -1,4 +1,4 @@
-import { DeviceProps } from "./types";
+import { DeviceProps } from "../types";
 
 export default function Device(DeviceData: DeviceProps) {
   const { deviceType, vendor, macAddress, lastSeen, firstSeen, updates } =

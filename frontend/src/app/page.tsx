@@ -1,3 +1,4 @@
+import { InfoBox } from "../components/InfoBox";
 import Logo from "../components/Logo";
 import Link from "next/link";
 
@@ -52,45 +53,26 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Features */}
         <section className="grid w-full max-w-5xl gap-5 pb-24 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-6">
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
-              ◉
-            </div>
+          <InfoBox
+            icon="◉"
+            title="Device discovery"
+            description="Automatically detect devices connected to your network."
+          />
 
-            <h2 className="text-lg font-semibold">Device discovery</h2>
+          <InfoBox
+            icon="◇"
+            title="Device identification"
+            description="Analyze network information to determine the type of connected
+              devices."
+          />
 
-            <p className="mt-2 text-sm leading-6 text-slate-400">
-              Automatically detect devices connected to your network.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-6">
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
-              ◇
-            </div>
-
-            <h2 className="text-lg font-semibold">Device identification</h2>
-
-            <p className="mt-2 text-sm leading-6 text-slate-400">
-              Analyze network information to determine the type of connected
-              devices.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-6">
-            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
-              ↗
-            </div>
-
-            <h2 className="text-lg font-semibold">Network insights</h2>
-
-            <p className="mt-2 text-sm leading-6 text-slate-400">
-              Get a clear overview of the devices and activity within your
-              network.
-            </p>
-          </div>
+          <InfoBox
+            icon="↗"
+            title="Network insights"
+            description="Get a clear overview of the devices and activity within your
+              network."
+          />
         </section>
       </main>
     </div>

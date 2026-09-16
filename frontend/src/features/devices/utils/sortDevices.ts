@@ -1,5 +1,5 @@
-import { SortMethods } from "./types";
-import { DeviceProps } from "./types";
+import { SortMethods } from "../types";
+import { DeviceProps } from "../types";
 
 type StringDeviceProperty = {
   [K in keyof DeviceProps]: DeviceProps[K] extends string ? K : never;

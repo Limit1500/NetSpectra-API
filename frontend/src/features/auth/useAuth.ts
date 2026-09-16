@@ -1,11 +1,10 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { authentificate } from "./api";
 import { useRouter } from "next/navigation";
 import { AuthType } from "./types";
-import { AppContext } from "@/src/context/AppContext";
 
 export function useAuth() {
-  const { username, setUsername } = useContext(AppContext);
+  const [username, setUsername] = useState("");
   const [authType, setAuthType] = useState<AuthType>(AuthType.login);
   const [password, setPassword] = useState<string>("");
   const [email, setEmail] = useState<string>("");
@@ -22,7 +21,7 @@ export function useAuth() {
       username,
       password,
       email,
-      rememberUser,
+      rememberUser
     );
     setServerMessage(data.message);
 
@@ -43,7 +42,7 @@ export function useAuth() {
 
   function toggleAuthType() {
     setAuthType(
-      authType === AuthType.signin ? AuthType.login : AuthType.signin,
+      authType === AuthType.signin ? AuthType.login : AuthType.signin
     );
   }
 

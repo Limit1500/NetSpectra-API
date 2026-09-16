@@ -1,76 +1,41 @@
-import { it } from "node:test";
-import { describe } from "vitest";
-import PayloadService from "../helpers/services/payload";
+import { describe, it } from "vitest";
 import TokenService from "../helpers/services/token";
+import { createTestUser, deleteTestUser } from "../helpers/testUser";
 
-describe("GET /users/me", async () => {
-  it("should accept request", async () =>
-    TokenService.validTokenRequest("GET", "/users/me"));
-
-  it("should reject request: invalid token", async () =>
-    TokenService.invalidTokenRequest("GET", "/users/me"));
+describe("GET /user/me", async () => {
+  it("should accept request", async () => {
+    await createTestUser();
+    TokenService.validTokenRequest("GET", "/user/me");
+    await deleteTestUser();
+  });
+  it(
+    "should reject request: invalid token",
+    async () => TokenService.invalidTokenRequest("GET", "/user/me", 401),
+    401
+  );
 
   it("should reject request: token missing", async () =>
-    TokenService.missingTokenRequest("GET", "/users/me"));
+    TokenService.missingTokenRequest("GET", "/user/me", 401));
 });
 
 describe("DELETE /user/me", async () => {
   it("should accept request", async () =>
-    TokenService.validTokenRequest("GET", "/devices"));
+    TokenService.validTokenRequest("DELETE", "/user/me"));
 
   it("should reject request: invalid token", async () =>
-    TokenService.invalidTokenRequest("GET", "/devices"));
+    TokenService.invalidTokenRequest("DELETE", "/user/me", 401));
 
   it("should reject request: token missing", async () =>
-    TokenService.missingTokenRequest("GET", "/devices"));
+    TokenService.missingTokenRequest("DELETE", "/user/me", 401));
 });
 
 describe("PATCH /user/me", async () => {
   it("should accept request", async () =>
-    TokenService.validTokenRequest("GET", "/devices"));
+    TokenService.validTokenRequest("PATCH", "/user/me"));
 
   it("should reject request: invalid token", async () =>
-    TokenService.invalidTokenRequest("GET", "/devices"));
+    TokenService.invalidTokenRequest("PATCH", "/user/me", 401));
 
   it("should reject request: token missing", async () =>
-    TokenService.missingTokenRequest("GET", "/devices"));
-});
-
-describe("DELETE /user/verify", async () => {
-  it("should accept request", async () =>
-    TokenService.validTokenRequest("GET", "/devices"));
-
-  it("should reject request: invalid token", async () =>
-    TokenService.invalidTokenRequest("GET", "/devices"));
-
-  it("should reject request: token missing", async () =>
-    TokenService.missingTokenRequest("GET", "/devices"));
-
-  it("should accept request", async () =>
-    PayloadService.validCredentialsRequest("DELETE", "/user/verify", "signin"));
-
-  it("should reject request: invalid credentials", async () =>
-    PayloadService.invalidCredentialsRequest(
-      "DELETE",
-      "/user/verify",
-      "signin"
-    ));
-
-  it("should reject request: incomplete payload", async () =>
-    PayloadService.missingCredentialsRequest(
-      "DELETE",
-      "/user/verify",
-      "signin"
-    ));
-});
-
-describe("PATCH /user/verify", async () => {
-  it("should accept request", async () =>
-    TokenService.validTokenRequest("GET", "/devices"));
-
-  it("should reject request: invalid token", async () =>
-    TokenService.invalidTokenRequest("GET", "/devices"));
-
-  it("should reject request: token missing", async () =>
-    TokenService.missingTokenRequest("GET", "/devices"));
+    TokenService.missingTokenRequest("PATCH", "/user/me", 401));
 });

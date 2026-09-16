@@ -3,7 +3,7 @@ import prisma from "../../src/database/database";
 
 export const testUser = {
   username: "username",
-  password: "hashedPassword",
+  password: "password",
   email: "example@gmail.com",
 };
 
@@ -20,7 +20,7 @@ export async function createTestUser() {
 }
 
 export async function deleteTestUser() {
-  await prisma.users.delete({
+  await prisma.users.deleteMany({
     where: {
       username: "username",
     },

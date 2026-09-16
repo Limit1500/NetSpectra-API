@@ -1,8 +1,8 @@
 import { Input } from "@/src/components/Input";
 import { InputTypes } from "@/src/features/auth/types";
-import useConfirm from "./useConfirm";
+import useConfirm from "../useConfirm";
 import { useEffect } from "react";
-import { EmailTokenPurpose } from "./types";
+import { EmailTokenPurpose } from "../types";
 
 export default function UpdateUserForm() {
   const {

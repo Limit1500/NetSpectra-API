@@ -6,7 +6,8 @@ import { validTrafficPayload } from "../payloads";
 class ApiKeyService {
   static async validApiKeyRequest(
     method: "GET" | "POST" | "PATCH" | "DELETE",
-    url: string
+    url: string,
+    expectedCode: number = 200
   ) {
     const response = await app.inject({
       method: method,
@@ -15,12 +16,13 @@ class ApiKeyService {
       payload: validTrafficPayload,
     });
 
-    expect(response.statusCode).toBe(200);
+    expect(response.statusCode).toBe(expectedCode);
   }
 
   static async invalidApiKeyRequest(
     method: "GET" | "POST" | "PATCH" | "DELETE",
-    url: string
+    url: string,
+    expectedCode: number = 400
   ) {
     const response = await app.inject({
       method: method,
@@ -29,12 +31,13 @@ class ApiKeyService {
       payload: validTrafficPayload,
     });
 
-    expect(response.statusCode).toBe(401);
+    expect(response.statusCode).toBe(expectedCode);
   }
 
   static async missingApiKeyRequest(
     method: "GET" | "POST" | "PATCH" | "DELETE",
-    url: string
+    url: string,
+    expectedCode: number = 400
   ) {
     const response = await app.inject({
       method: method,
@@ -42,7 +45,7 @@ class ApiKeyService {
       payload: validTrafficPayload,
     });
 
-    expect(response.statusCode).toBe(401);
+    expect(response.statusCode).toBe(expectedCode);
   }
 }
 

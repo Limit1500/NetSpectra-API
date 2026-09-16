@@ -37,25 +37,31 @@ export const incompleteSigninPayload = {
 };
 
 // traffic payloads:
-export const validTrafficPayload = {
-  macAddress: "AA:BB:CC:DD:EE:FF",
-  hostname: "DESKTOP-TEST",
-  service: "https",
-  protocol: "TCP",
-  port: "443",
-};
+export const validTrafficPayload = [
+  {
+    macAddress: "AA:BB:CC:DD:EE:FF",
+    hostname: "DESKTOP-TEST",
+    service: "https",
+    protocol: "TCP",
+    port: "443",
+  },
+];
 
-export const invalidTrafficPayload = {
-  macAddress: "AABBCCDDEEFF",
-  hostname: "DESKTOP-TEST",
-  service: "https",
-  protocol: "TCP",
-  port: "443",
-};
+export const invalidTrafficPayload = [
+  {
+    macAddress: "AABBCCDDEEFF",
+    hostname: "DESKTOP-TEST",
+    service: "https",
+    protocol: "TCP",
+    port: "443",
+  },
+];
 
-export const incompleteTrafficPayload = {
-  macAddress: "AA:BB:CC:DD:EE:FF",
-  hostname: "DESKTOP-TEST",
-  service: "https",
-  protocol: "TCP",
-};
+export const incompleteTrafficPayload = [
+  {
+    macAddress: "AA:BB:CC:DD:EE:FF",
+    hostname: "DESKTOP-TEST",
+    service: "https",
+    protocol: "TCP",
+  },
+];

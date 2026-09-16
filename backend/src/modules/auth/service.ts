@@ -11,7 +11,7 @@ class AuthService {
     const user = await DatabaseUserService.getOtherUserByUsername(username);
 
     if (!user) {
-      throw new AppError(404, "User not found");
+      throw new AppError(400, "User not found");
     }
 
     const { password: hashedPassword } = user;
@@ -39,9 +39,9 @@ class AuthService {
       : false;
 
     if (usernameExists) {
-      throw new AppError(409, "Username already exists");
+      throw new AppError(400, "Username already exists");
     } else if (emailExists) {
-      throw new AppError(409, "Email already exists");
+      throw new AppError(400, "Email already exists");
     }
 
     await DatabaseUserService.createUser(username, hashedPassword, email);

@@ -6,8 +6,8 @@ describe("GET /devices", () => {
     TokenService.validTokenRequest("GET", "/devices"));
 
   it("should reject request: invalid token", async () =>
-    TokenService.invalidTokenRequest("GET", "/devices"));
+    TokenService.invalidTokenRequest("GET", "/devices", 401));
 
   it("should reject request: token missing", async () =>
-    TokenService.missingTokenRequest("GET", "/devices"));
+    TokenService.missingTokenRequest("GET", "/devices", 401));
 });

@@ -7,8 +7,8 @@ import { useRouter } from "next/navigation";
 export default function useUser() {
   const [username, setUsername] = useState<string>("");
   const [email, setEmail] = useState<string>("");
-  const [createdAt, setCreatedAt] = useState<Date | null>(null);
-  const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
+  const [createdAt, setCreatedAt] = useState<string>("");
+  const [updatedAt, setUpdatedAt] = useState<string>("");
   const [statusMessage, setStatusMessage] = useState<string>("");
 
   const router = useRouter();
@@ -23,8 +23,9 @@ export default function useUser() {
 
     setUsername(user.username);
     setEmail(user.email);
-    setCreatedAt(user.createdAt);
-    setUpdatedAt(user.updatedAt);
+
+    setCreatedAt(user.createdAt.toLocaleString());
+    setUpdatedAt(user.updatedAt.toLocaleString());
   }
 
   async function handlePatch() {

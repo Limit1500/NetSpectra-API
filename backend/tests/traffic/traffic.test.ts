@@ -7,10 +7,10 @@ describe("POST /traffic", () => {
     ApiKeyService.validApiKeyRequest("POST", "/traffic"));
 
   it("should reject request: wrong api key", async () =>
-    ApiKeyService.invalidApiKeyRequest("POST", "/traffic"));
+    ApiKeyService.invalidApiKeyRequest("POST", "/traffic", 401));
 
   it("should reject request: api key missing", async () =>
-    ApiKeyService.missingApiKeyRequest("POST", "/traffic"));
+    ApiKeyService.missingApiKeyRequest("POST", "/traffic", 401));
 
   it("should reject request: missing data", async () =>
     PayloadService.missingCredentialsRequest("POST", "/traffic", "traffic"));
