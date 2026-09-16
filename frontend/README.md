@@ -210,26 +210,20 @@ Starts the production server.
 
 Added a screenshot of the authentication page here.
 
-```md
 ![Authentication](./docs/screenshots/auth/login.png)
 ![Authentication](./docs/screenshots/auth/signin.png)
-```
 
 ### Devices Dashboard
 
 Added a screenshot of the devices dashboard here.
 
-```md
 ![Devices](./docs/screenshots/pages/devicesPage.png)
-```
 
 ### Account
 
 Added a screenshot of the account page here.
 
-```md
 ![Account](./docs/screenshots/pages/userPage.png)
-```
 
 ## Development
 
